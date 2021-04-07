@@ -1,0 +1,24 @@
+# CompareListsOfCodes
+
+
+## Context
+A *concept set* is a set of medical concepts (eg the concept set "Diabetes" may contain the two concepts "type 2 diabetes" and "type 1 diabetes"). Each concept can be projected to codes in multiple coding systems (for instance, "ICD10", or "ATC"). Each concept set is associated to a data domain in the medical field (eg "diagnosis" or "medication") ([Avillach et al, JAMIA 2013](https://pubmed.ncbi.nlm.nih.gov/22955495/)). Records bearing codes from a specified concept set, called concept set datasets, can then be retrieved using, for instance, the function [CreateConceptSetDatasets](https://github.com/ARS-toscana/CreateConceptSetDatasets). When creating a concept set datasets, the code is requested to belong to the concept set, or to **match** it according to a specific rule.
+CompareListsOfCodes is useful to assess whether an assigned concept set will retrieve the same concept set dataset, or not.
+
+## Purpose
+
+The function CompareListsOfCodes takes as input two lists of codes, or two multi-level lists of codes associated to multiple coding systems, and checks whether all the codes in the second list are children of the first, or if there are additional codes.If the latter is the case, the list of aditional codes is generated. 
+
+## Structure of input 
+
+Input is a pair of lists, possibly multi-level lists indexed on a coding system, such as ICD9 or ATC.
+
+
+-	**concept_set_A** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
+-	**concept_set_B** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
+-	**multi** (default = F) if it is TRUE, concept_set_A and concept_set_B are 2-level lists of codes. 
+
+##	Structure of output
+
+The output is the list (or, 2-level list, if multi == T) of codes of concept_set_B that are not children of codes of concept_set_A. If all the codes of concept_set_B are children of codes of concept_set_A, then the output is the empty list.
+
