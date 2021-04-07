@@ -39,6 +39,7 @@ output is the list c('413')
 
 ##	Example 2
 
+```r
 listA <- vector(mode="list")
 listA[['ICD9']] = c('410','412')
 
@@ -50,7 +51,10 @@ output <- CompareListsOfCodes(
                     concept_set_A = listA,
                     concept_set_B = listB
 )
+```
 output is the following list 
 
+```r
 output[['ICD9']] = c('413')
 output[['ICD10']] = c('I20.0','I21')
+```
