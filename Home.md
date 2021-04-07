@@ -44,8 +44,8 @@ listA <- vector(mode="list")
 listA[['ICD9']] = c('410','412')
 
 listB <- vector(mode="list")
-listA[['ICD9']] = c('410.1','413')
-listA[['ICD10']] = c('I20.0','I21')
+listB[['ICD9']] = c('410.1','413')
+listB[['ICD10']] = c('I20.0','I21')
 
 output <- CompareListsOfCodes(
                     concept_set_A = listA,
