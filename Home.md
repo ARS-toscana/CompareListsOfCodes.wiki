@@ -2,7 +2,7 @@
 
 
 ## Context
-A *concept set* is a set of medical concepts (eg the concept set "Diabetes" may contain the two concepts "type 2 diabetes" and "type 1 diabetes"). Each concept can be projected to codes in multiple coding systems (for instance, "ICD10", or "ATC"). Each concept set is associated to a data domain in the medical field (eg "diagnosis" or "medication") ([Avillach et al, JAMIA 2013](https://pubmed.ncbi.nlm.nih.gov/22955495/)). Records bearing codes from a specified concept set, called concept set datasets, can then be retrieved using, for instance, the function [CreateConceptSetDatasets](https://github.com/ARS-toscana/CreateConceptSetDatasets). When creating a concept set datasets, the code is requested to belong to the concept set, or to **match** it according to a specific rule.
+A *concept set* is a set of medical concepts (eg the concept set "Diabetes" may contain the two concepts "type 2 diabetes" and "type 1 diabetes"). Each concept can be projected to codes in multiple coding systems (for instance, "ICD10", or "ATC"). Each concept set is associated to a data domain in the medical field (eg "diagnosis" or "medication") ([Avillach et al, JAMIA 2013](https://pubmed.ncbi.nlm.nih.gov/22955495/)). Records bearing codes from a specified concept set, called concept set datasets, can then be retrieved using, for instance, the function [CreateConceptSetDatasets](https://github.com/ARS-toscana/CreateConceptSetDatasets). When creating a concept set dataset, the code is requested to belong to the concept set, or to **match** it according to a specific rule.
 CompareListsOfCodes is useful to assess whether an assigned concept set will retrieve the same concept set dataset, or not.
 
 ## Purpose
@@ -17,8 +17,8 @@ Input is a pair of lists, possibly multi-level lists indexed on a coding system,
 -	**concept_set_A** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
 -	**concept_set_B** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
 -	**multi** (default = F) if this is TRUE, concept_set_A and concept_set_B are 2-level lists of codes. 
--       **dot_is_wildcard** (default = F) if this is TRUE, the dot is consiedered a wildcard. Only possible if multi == F.
--       **vocabularies_with_dot_wildcard** a list of coding systems where the dot is consiedered a wildcard. Only possible if multi == T.
+-       **dot_is_wildcard** (default = F) if this is FALSE, the dot is eliminated before attempting a match. If this is TRUE, the dot is considered a wildcard for matching. Only possible if multi == F.
+-       **vocabularies_with_dot_wildcard** (otpional) a list of coding systems where the dot is consiedered a wildcard. Only possible if multi == T.
 
 ##	Structure of output
 
@@ -39,7 +39,16 @@ output is the list c('413')
 
 listA <- vector(mode="list")
 listA[['ICD9']] = c('410','412')
-listA[['ICD10']] = c('I20.0','I21')
 
 listB <- vector(mode="list")
-listA[['ICD9']] = c('410.1','412')
+listA[['ICD9']] = c('410.1','413')
+listA[['ICD10']] = c('I20.0','I21')
+
+output <- CompareListsOfCodes(
+                    concept_set_A = listA,
+                    concept_set_B = listB
+)
+output is the following list 
+
+output[['ICD9']] = c('413')
+output[['ICD10']] = c('I20.0','I21')
