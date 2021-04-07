@@ -14,11 +14,11 @@ The function CompareListsOfCodes takes as input two lists of codes, or two multi
 Input is a pair of lists, possibly multi-level lists indexed on a coding system, such as ICD9 or ATC.
 
 
--	**concept_set_A** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
--	**concept_set_B** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
--	**multi** (default = F) if this is TRUE, concept_set_A and concept_set_B are 2-level lists of codes. 
--       **dot_is_wildcard** (default = F) if this is FALSE, the dot is eliminated before attempting a match. If this is TRUE, the dot is considered a wildcard for matching. Only possible if multi == F.
--       **vocabularies_with_dot_wildcard** (otpional) a list of coding systems where the dot is consiedered a wildcard. Only possible if multi == T.
+- **concept_set_A** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
+- **concept_set_B** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
+- **multi** (default = F) if this is TRUE, concept_set_A and concept_set_B are 2-level lists of codes. 
+- **dot_is_wildcard** (default = F) if this is FALSE, the dot is eliminated before attempting a match. If this is TRUE, the dot is considered a wildcard for matching. Only possible if multi == F.
+- **vocabularies_with_dot_wildcard** (otpional) a list of coding systems where the dot is consiedered a wildcard. Only possible if multi == T.
 
 ##	Structure of output
 
