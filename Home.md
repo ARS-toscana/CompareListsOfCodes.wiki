@@ -26,6 +26,7 @@ The output is the list (or, 2-level list, if multi == T) of codes of concept_set
 
 ##	Example 1
 
+```r
 listA <- c('410','412')
 listB <- c('4101','413')
 
@@ -33,6 +34,7 @@ output <- CompareListsOfCodes(
                     concept_set_A = listA,
                     concept_set_B = listB
 )
+```
 output is the list c('413')
 
 ##	Example 2
