@@ -16,9 +16,30 @@ Input is a pair of lists, possibly multi-level lists indexed on a coding system,
 
 -	**concept_set_A** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
 -	**concept_set_B** a list of codes, or, if multi == T, a 2-level list of codes, each associated to a coding system
--	**multi** (default = F) if it is TRUE, concept_set_A and concept_set_B are 2-level lists of codes. 
+-	**multi** (default = F) if this is TRUE, concept_set_A and concept_set_B are 2-level lists of codes. 
+-       **dot_is_wildcard** (default = F) if this is TRUE, the dot is consiedered a wildcard. Only possible if multi == F.
+-       **vocabularies_with_dot_wildcard** a list of coding systems where the dot is consiedered a wildcard. Only possible if multi == T.
 
 ##	Structure of output
 
 The output is the list (or, 2-level list, if multi == T) of codes of concept_set_B that are not children of codes of concept_set_A. If all the codes of concept_set_B are children of codes of concept_set_A, then the output is the empty list.
 
+##	Example 1
+
+listA <- c('410','412')
+listB <- c('4101','413')
+
+output <- CompareListsOfCodes(
+                    concept_set_A = listA,
+                    concept_set_B = listB
+)
+output is the list c('413')
+
+##	Example 2
+
+listA <- vector(mode="list")
+listA[['ICD9']] = c('410','412')
+listA[['ICD10']] = c('I20.0','I21')
+
+listB <- vector(mode="list")
+listA[['ICD9']] = c('410.1','412')
